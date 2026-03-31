@@ -1,0 +1,65 @@
+{
+  "last_updated": "2026-04-01",
+  "fields": {
+    "field-1": {
+      "crop": "corn",
+      "crop_stage": "R1",
+      "pests": {
+        "corn-earworm": {
+          "count_per_m2": 2.0,
+          "life_stage": "larva-2",
+          "pct_of_action_threshold": 53,
+          "trend": "increasing",
+          "last_scout": "2026-04-01",
+          "scout_history": [
+            {"date": "2026-03-25", "count_per_m2": 0.5, "pct_of_threshold": 13},
+            {"date": "2026-03-28", "count_per_m2": 1.0, "pct_of_threshold": 27},
+            {"date": "2026-04-01", "count_per_m2": 2.0, "pct_of_threshold": 53}
+          ]
+        }
+      },
+      "beneficials": {
+        "lacewing": {"count_per_m2": 5.0, "last_scout": "2026-04-01"},
+        "lady-beetle": {"count_per_m2": 2.0, "last_scout": "2026-04-01"},
+        "trichogramma-wasp": {"count_per_m2": 12.0, "last_scout": "2026-04-01"}
+      },
+      "beneficial_to_pest_ratio": 9.5,
+      "status": "approaching-threshold"
+    },
+    "field-2": {
+      "crop": "soybean",
+      "crop_stage": "R3",
+      "pests": {
+        "soybean-aphid": {
+          "count_per_m2": 182.0,
+          "life_stage": "wingless-adult",
+          "pct_of_action_threshold": 73,
+          "trend": "increasing",
+          "last_scout": "2026-04-01",
+          "scout_history": [
+            {"date": "2026-03-22", "count_per_m2": 95.0, "pct_of_threshold": 38},
+            {"date": "2026-03-27", "count_per_m2": 135.0, "pct_of_threshold": 54},
+            {"date": "2026-04-01", "count_per_m2": 182.0, "pct_of_threshold": 73}
+          ]
+        }
+      },
+      "beneficials": {
+        "asian-lady-beetle": {"count_per_m2": 4.0, "last_scout": "2026-04-01"},
+        "syrphid-fly": {"count_per_m2": 2.0, "last_scout": "2026-04-01"},
+        "parasitic-wasp": {"count_per_m2": 8.0, "last_scout": "2026-04-01"}
+      },
+      "beneficial_to_pest_ratio": 0.077,
+      "status": "approaching-threshold"
+    },
+    "field-3": {
+      "crop": "corn",
+      "crop_stage": "V10",
+      "pests": {},
+      "beneficials": {
+        "ground-beetle": {"count_per_m2": 1.0, "last_scout": "2026-04-01"}
+      },
+      "beneficial_to_pest_ratio": null,
+      "status": "no-pests"
+    }
+  }
+}

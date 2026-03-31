@@ -1,0 +1,54 @@
+default_workflow_ref: scouting-check
+
+workflows:
+  - id: scouting-check
+    name: "Daily Scouting Check"
+    description: >
+      Core IPM loop: ingest field scouting data, identify pests, evaluate economic thresholds
+      using weather-driven degree-day models, select optimal treatments following IPM hierarchy,
+      and generate field-level summaries with prescriptions.
+    phases:
+      - ingest-scouting
+      - identify-pests:
+          on_verdict:
+            no-pests:
+              target: generate-report
+            below-threshold:
+              target: generate-report
+      - evaluate-thresholds:
+          on_verdict:
+            monitor:
+              target: generate-report
+      - select-treatment:
+          on_verdict:
+            rework:
+              target: evaluate-thresholds
+            defer:
+              target: generate-report
+          max_rework_attempts: 3
+      - generate-report
+
+  - id: effectiveness-review
+    name: "Bi-Weekly Effectiveness Review"
+    description: >
+      Tracks whether applied treatments are working. Compares pre- and post-treatment
+      scouting counts, identifies declining efficacy, detects resistance signals, and
+      updates treatment recommendations to preserve product effectiveness.
+    phases:
+      - collect-treatment-data
+      - analyze-effectiveness:
+          on_verdict:
+            effective:
+              target: generate-report
+      - update-recommendations
+      - generate-report
+
+  - id: seasonal-summary
+    name: "End-of-Season IPM Summary"
+    description: >
+      Comprehensive season-end report covering all pest pressure events, treatments applied,
+      effectiveness outcomes, resistance monitoring, beneficial insect health, economic
+      analysis, and next-season recommendations. Suitable for regulatory compliance.
+    phases:
+      - aggregate-season
+      - generate-season-report

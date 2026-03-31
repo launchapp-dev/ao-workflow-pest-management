@@ -1,0 +1,100 @@
+pests:
+  - id: corn-earworm
+    common_name: "Corn Earworm"
+    scientific_name: "Helicoverpa zea"
+    crops: [corn, soybean, tomato]
+    life_stages: [egg, larva-1, larva-2, larva-3, larva-4, larva-5, pupa, adult]
+    eil:
+      corn: { value: 1, unit: "larvae per ear", crop_stage: "R1-R3" }
+    action_threshold_pct: 75
+    degree_day_base_f: 55
+    degree_day_first_generation: 1500
+    natural_enemies: [trichogramma-wasp, lacewing, lady-beetle, braconid-wasp]
+    scouting_method: "ear-tip inspection, pheromone traps"
+    identification_notes: >
+      Larvae highly variable in color (green, brown, pink, black). Key ID: rough-textured
+      body surface (microspines), pale lateral stripe. Adults buff-colored with dark forewing spots.
+      Eggs: yellow-white dome-shaped ribbed spheres on silks.
+
+  - id: soybean-aphid
+    common_name: "Soybean Aphid"
+    scientific_name: "Aphis glycines"
+    crops: [soybean]
+    life_stages: [nymph, wingless-adult, winged-adult]
+    eil:
+      soybean: { value: 674, unit: "aphids per plant", crop_stage: "R1-R5" }
+    action_threshold_pct: 37
+    degree_day_base_f: 48
+    natural_enemies: [asian-lady-beetle, syrphid-fly, parasitic-wasp, lacewing]
+    scouting_method: "whole-plant counts, 30 plants per field"
+    identification_notes: >
+      Small (1-1.5mm) yellow to pale green. Black cornicles (tail pipes) diagnostic.
+      Winged adults have black head/thorax with green abdomen. Found on growing tips,
+      underside of leaves, stems. Heavy infestations cause leaf curl and honeydew deposits.
+
+  - id: european-corn-borer
+    common_name: "European Corn Borer"
+    scientific_name: "Ostrinia nubilalis"
+    crops: [corn]
+    life_stages: [egg-mass, larva-1, larva-2, larva-3, larva-4, larva-5, pupa, adult]
+    eil:
+      corn: { value: 1, unit: "borer per plant", crop_stage: "V8-VT" }
+    action_threshold_pct: 50
+    degree_day_base_f: 50
+    degree_day_first_generation: 450
+    degree_day_second_generation: 1400
+    natural_enemies: [trichogramma-wasp, lady-beetle, ground-beetle]
+    scouting_method: "whorl inspection for feeding, blacklight traps for adults"
+    identification_notes: >
+      Larvae cream-colored with dark head and rows of dark spots. Shot-hole feeding in
+      whorl is key early sign. Egg masses flat, scale-like, overlapping on underside of leaves.
+      Adults tan with dark wavy bands. Two generations per season in Midwest.
+
+  - id: western-corn-rootworm
+    common_name: "Western Corn Rootworm"
+    scientific_name: "Diabrotica virgifera"
+    crops: [corn]
+    life_stages: [egg, larva-1, larva-2, larva-3, pupa, adult]
+    eil:
+      corn: { value: 2, unit: "beetles per plant at silk stage", crop_stage: "VT-R2" }
+    action_threshold_pct: 50
+    degree_day_base_f: 52
+    degree_day_larval_hatch: 684
+    natural_enemies: [ground-beetle, entomopathogenic-nematode, predatory-mite]
+    scouting_method: "yellow sticky traps, plant counts at silk stage"
+    identification_notes: >
+      Adults 6mm, yellow-green with 3 black stripes on wing covers. Larvae white with
+      brown head, found in soil feeding on roots. Root pruning causes lodging (goose-necking).
+      Extended diapause variant can survive crop rotation in some populations.
+
+beneficials:
+  - id: trichogramma-wasp
+    common_name: "Trichogramma Wasp"
+    type: parasitoid
+    target_pests: [corn-earworm, european-corn-borer]
+    target_stage: egg
+    identification: "Minute wasps, <1mm, gold-yellow color. Found near egg masses."
+
+  - id: asian-lady-beetle
+    common_name: "Asian Lady Beetle"
+    type: predator
+    target_pests: [soybean-aphid]
+    identification: "Orange-red with variable spots, M-shaped marking on pronotum."
+
+  - id: lacewing
+    common_name: "Green Lacewing"
+    type: predator
+    target_pests: [corn-earworm, soybean-aphid]
+    identification: "Delicate green wings with golden eyes. Larvae (aphid lions) are alligator-shaped."
+
+  - id: syrphid-fly
+    common_name: "Syrphid Fly / Hover Fly"
+    type: predator
+    target_pests: [soybean-aphid]
+    identification: "Yellow and black banded abdomen, hovers in place. Larvae feed on aphids."
+
+  - id: parasitic-wasp
+    common_name: "Aphid Parasitoid Wasp"
+    type: parasitoid
+    target_pests: [soybean-aphid]
+    identification: "Mummified aphids (swollen, golden/brown) indicate parasitism."

@@ -1,0 +1,45 @@
+protocols:
+  corn-earworm:
+    method: ear-tip-inspection
+    sample_size: 20
+    pattern: "5 locations x 4 consecutive plants, distributed across field"
+    timing: "R1 silking through R3 (blister)"
+    frequency_days: 3
+    record: "larvae count per ear, larval size class (L1-L5), presence of feeding damage, natural enemy count"
+    notes: "Pull back husk tip to inspect. Count all larvae regardless of size. Note silk condition."
+
+  soybean-aphid:
+    method: whole-plant-count
+    sample_size: 30
+    pattern: "6 locations x 5 consecutive plants"
+    timing: "V2 through R6"
+    frequency_days: 5
+    record: "total aphids per plant estimate, wingless vs winged ratio, natural enemy count per plant"
+    notes: "Count all above-ground plant parts. Use 3-class estimate for large colonies: <100, 100-500, >500. Note mummies (parasitized aphids)."
+
+  european-corn-borer:
+    method: whorl-inspection
+    sample_size: 25
+    pattern: "5 locations x 5 consecutive plants"
+    timing: "V8 through VT"
+    frequency_days: 4
+    record: "larvae per plant, shot-hole feeding score (0-3), frass presence, egg masses on leaf underside"
+    notes: "Unroll whorl to find larvae. Shot-hole feeding visible before larvae. Check leaf undersides for egg masses during moth flight."
+
+  western-corn-rootworm:
+    method: sticky-trap
+    sample_size: 4
+    pattern: "1 yellow sticky trap per field quadrant at plant canopy height"
+    timing: "VT through R2 silk stage"
+    frequency_days: 7
+    record: "beetles per trap per day, male:female ratio"
+    notes: "Replace traps weekly. Beetles per trap per day = total beetles / days since last check. Count only rootworm beetles."
+
+  beneficial-survey:
+    method: visual-transect
+    sample_size: 10
+    pattern: "2 transects x 5 stop points across field"
+    timing: "concurrent with pest scouting"
+    frequency_days: "same as target pest"
+    record: "beneficial species, count per observation point, activity (feeding, egg-laying, patrolling)"
+    notes: "Record separately from pest observations. High beneficial densities may justify withholding treatment."

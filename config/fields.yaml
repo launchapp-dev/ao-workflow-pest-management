@@ -1,0 +1,33 @@
+fields:
+  - id: field-1
+    name: "North Corn 40"
+    crop: corn
+    variety: "Pioneer P1185AM"
+    acres: 40
+    planting_date: "2026-04-15"
+    gps_center: { lat: 41.8781, lon: -87.6298 }
+    soil_type: silt-loam
+    irrigation: center-pivot
+    rotation_history: ["soybean-2025", "corn-2024", "soybean-2023"]
+
+  - id: field-2
+    name: "South Soybean 60"
+    crop: soybean
+    variety: "Asgrow AG36X6"
+    acres: 60
+    planting_date: "2026-05-01"
+    gps_center: { lat: 41.8721, lon: -87.6248 }
+    soil_type: clay-loam
+    irrigation: dryland
+    rotation_history: ["corn-2025", "soybean-2024", "corn-2023"]
+
+  - id: field-3
+    name: "West Corn 35"
+    crop: corn
+    variety: "DeKalb DKC64-69"
+    acres: 35
+    planting_date: "2026-04-20"
+    gps_center: { lat: 41.8801, lon: -87.6358 }
+    soil_type: loam
+    irrigation: dryland
+    rotation_history: ["corn-2025", "wheat-2024", "soybean-2023"]

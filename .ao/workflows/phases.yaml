@@ -1,0 +1,280 @@
+phases:
+  # ─── scouting-check workflow phases ────────────────────────────────────────
+
+  ingest-scouting:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/ingest-scouting.sh"]
+      cwd_mode: project_root
+      timeout_secs: 120
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  identify-pests:
+    mode: agent
+    agent: pest-identifier
+    directive: |
+      Process the latest scouting data and identify all pest species present across fields.
+
+      Steps:
+      1. Read all files from data/scouting/ for today's date (most recent if today's not present)
+      2. Read config/pest-library.yaml for the pest reference database
+      3. Read data/field-status.json for baseline comparison (create if missing)
+      4. For each observation, identify the pest species, confirm the life stage, and assess trajectory
+         by comparing to the last 2-3 scouting cycles in data/pest-status/
+      5. Calculate the beneficial-to-pest ratio for each field using natural enemy counts
+      6. Write the full pest identification report to data/pest-status/{today}.json
+      7. Update data/field-status.json with current pest inventory per field
+
+      Determine your verdict based on the most severe field condition:
+      - "no-pests": Nothing economically significant found anywhere
+      - "below-threshold": All fields below 50% of action threshold
+      - "approaching-threshold": Any field 50-99% of threshold with increasing population trend
+      - "above-threshold": Any field at or above action threshold
+      - "emergency": Any field >200% of EIL or population doubled in <3 days
+
+      Output a JSON verdict as the final line:
+      {"verdict": "...", "field_count": N, "pest_species": [...], "max_density_pct_of_eil": N, "reasoning": "..."}
+    decision_contract:
+      required_fields: [verdict, field_count, pest_species, max_density_pct_of_eil, reasoning]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  evaluate-thresholds:
+    mode: agent
+    agent: threshold-evaluator
+    directive: |
+      Evaluate pest pressure against economic thresholds for all fields flagged in the
+      pest identification report. Use weather data and degree-day models for accuracy.
+
+      Steps:
+      1. Read data/field-status.json and the latest data/pest-status/ file
+      2. Read config/thresholds.yaml for EIL and action threshold values per pest-crop combination
+      3. Fetch weather forecast from Open-Meteo API (coordinates in config/weather-stations.yaml):
+         https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=7
+      4. Save the weather JSON to data/weather/forecast.json
+      5. Run degree-day accumulation for each pest species detected:
+         python3 scripts/degree_days.py <base_temp_f> < data/weather/forecast.json
+      6. Use sequential-thinking to evaluate each field systematically:
+         - Pest density as % of EIL
+         - Days until EIL crossed at current growth rate
+         - Natural enemy ratio adequacy
+         - Crop stage vulnerability
+         - Spray window viability (no rain 4h, wind <15mph, temp 60-85F)
+      7. Write analysis to data/analysis/{field_id}-{today}.json for each affected field
+
+      Verdict must reflect the most action-requiring field:
+      - "monitor": Hold — natural controls, trajectory, or weather advise waiting
+      - "cultural-control": Non-chemical cultural practices sufficient
+      - "biological-control": Biological intervention recommended (Bt, beneficials)
+      - "chemical-treatment": Chemical threshold exceeded, targeted application needed
+      - "emergency-spray": Immediate chemical intervention required
+
+      Output a JSON verdict as the final line:
+      {"verdict": "...", "fields_affected": [...], "days_to_eil": N, "degree_days_accumulated": N, "spray_window": "...", "reasoning": "..."}
+    decision_contract:
+      required_fields: [verdict, fields_affected, days_to_eil, reasoning]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  select-treatment:
+    mode: agent
+    agent: treatment-selector
+    directive: |
+      Select the appropriate IPM treatment strategy and generate field-level prescriptions
+      for all fields flagged in the threshold evaluation.
+
+      Steps:
+      1. Read data/analysis/ for the latest threshold evaluations per field
+      2. Read config/treatments.yaml for all available treatment options
+      3. Read data/treatments/history.json for application history and MOA rotation records
+      4. Read data/weather/forecast.json for spray window confirmation
+      5. Use sequential-thinking to select treatments following strict IPM hierarchy:
+         a. Cultural controls first (always evaluate even if not applicable)
+         b. Biological controls second (Bt, Trichogramma releases if pest in susceptible stage)
+         c. Chemical controls only if EIL exceeded and biologicals too slow
+      6. Verify MOA rotation compliance: no same IRAC group used more than 2 times consecutively
+      7. Generate prescriptions with full detail:
+         - Product name, rate per acre, water volume, application method
+         - Buffer zones, REI hours, PHI days
+         - Optimal spray window (specific time range from weather data)
+         - Safety and environmental notes
+      8. Write each prescription to data/treatments/prescriptions/{field_id}-{today}.json
+      9. Append entries to data/treatments/history.json
+      10. For emergency-spray cases: create a GitHub issue for authorization before proceeding
+
+      Output a JSON verdict as the final line:
+      {"verdict": "prescribed|defer|rework", "treatment_type": "...", "product": "...", "fields": [...], "reasoning": "..."}
+    decision_contract:
+      required_fields: [verdict, treatment_type, reasoning]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-report:
+    mode: agent
+    agent: ipm-reporter
+    directive: |
+      Generate today's field scouting summary report and update active prescriptions.
+
+      Steps:
+      1. Read data/field-status.json for current pest inventory
+      2. Read data/pest-status/{today}.json for identification results (if exists)
+      3. Read data/analysis/ for any threshold evaluations done today (if exists)
+      4. Read data/treatments/prescriptions/ for any prescriptions issued today (if exists)
+      5. Read output/active-prescriptions.md to update it (create if missing)
+      6. Write output/scouting-summary-{today}.md with:
+         - Header: date, fields scouted, scout names if available
+         - Field status table: | Field | Crop | Pest | Density | % of Threshold | Trend | Action |
+         - Treatment decisions section with rationale
+         - Monitoring schedule: next scouting dates per field
+         - Any emerging concerns flagged for attention
+      7. Update output/active-prescriptions.md:
+         - Add any new prescriptions from today
+         - Mark expired prescriptions (past PHI or application window) as completed
+
+      The report should be readable by a farm manager in under 5 minutes.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── effectiveness-review workflow phases ──────────────────────────────────
+
+  collect-treatment-data:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/collect-effectiveness.sh"]
+      cwd_mode: project_root
+      timeout_secs: 120
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  analyze-effectiveness:
+    mode: agent
+    agent: ipm-reporter
+    directive: |
+      Analyze treatment effectiveness for all interventions applied in the past 14 days.
+
+      Steps:
+      1. Read data/effectiveness/{today}.json (generated by collect-effectiveness.sh)
+      2. Read data/treatments/history.json for the full application log
+      3. For each treatment applied in the last 14 days:
+         - Compare pre-treatment vs post-treatment pest counts from scouting data
+         - Calculate percent reduction for each target pest species
+         - Compare to the expected efficacy in config/treatments.yaml
+         - Check for trend: is efficacy this application higher, lower, or similar to previous apps?
+      4. Assess natural enemy population recovery after any chemical applications
+      5. Calculate cost per acre for biological vs chemical interventions
+      6. Write output/reports/effectiveness-{today}.md with full analysis
+      7. List any products flagged for declining efficacy or possible resistance
+
+      Decision verdicts:
+      - "effective": All products showing >70% efficacy, no concerning trends
+      - "declining": Any product 50-70% efficacy or trending downward over 2+ applications
+      - "resistance-suspected": Any product below 50% efficacy or >30% single-season drop
+
+      Output a JSON verdict as the final line:
+      {"verdict": "...", "products_flagged": [...], "avg_efficacy_pct": N, "reasoning": "..."}
+    decision_contract:
+      required_fields: [verdict, products_flagged, avg_efficacy_pct, reasoning]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  update-recommendations:
+    mode: agent
+    agent: treatment-selector
+    directive: |
+      Update treatment recommendations based on the effectiveness analysis results.
+      This phase runs only when effectiveness analysis found declining or resistance-suspected products.
+
+      Steps:
+      1. Read output/reports/effectiveness-{today}.md for the analysis findings
+      2. Read config/treatments.yaml for current treatment recommendations
+      3. For each flagged product:
+         - Adjust the effectiveness_pct downward to match observed field performance
+         - Add a resistance_risk_flag if efficacy dropped below 50%
+         - Update notes to reflect observed performance issues
+      4. Update MOA rotation schedule to exclude or deprioritize flagged products
+      5. Write updated config/treatments.yaml
+      6. If resistance confirmed (efficacy <50%): create a GitHub issue titled
+         "RESISTANCE ALERT - {product} - {pest} - {today}" for regional agronomist review
+         Include: product name, pest species, MOA group, efficacy trend data, fields affected
+      7. Add a new section to output/active-prescriptions.md noting the product restriction
+
+      Be conservative: do not remove products entirely unless resistance is confirmed.
+      Prefer adding notes and flags to guide future selection rather than deleting options.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── seasonal-summary workflow phases ──────────────────────────────────────
+
+  aggregate-season:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/aggregate-season.sh"]
+      cwd_mode: project_root
+      timeout_secs: 300
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-season-report:
+    mode: agent
+    agent: ipm-reporter
+    directive: |
+      Generate the end-of-season IPM summary report for compliance and program evaluation.
+
+      Steps:
+      1. Read data/summaries/season-{year}.json (generated by aggregate-season.sh)
+      2. Read all files from output/reports/ for the season's effectiveness reviews
+      3. Read data/treatments/history.json for the complete treatment log
+      4. Produce output/reports/season-{year}.md with these sections:
+
+         ## Executive Summary
+         - IPM compliance score (% of interventions following IPM hierarchy)
+         - Total pesticide applications vs conventional baseline estimate
+         - Cost savings vs conventional program
+         - Overall pest control outcome (crop loss prevented estimate)
+
+         ## Pest Pressure Timeline
+         Table: Month | Pest Species | Peak Density | Fields Affected | Action Taken
+
+         ## Treatment Log
+         Full table of all interventions: Date | Field | Pest | Treatment Type | Product | Rate | Outcome
+
+         ## Resistance Monitoring
+         - MOA rotation compliance per product class
+         - Efficacy trend charts (text table: application 1-N with % efficacy)
+         - Products flagged for resistance concerns
+
+         ## Beneficial Insect Health
+         - Natural enemy population trends through the season
+         - Recovery time after chemical applications
+         - Fields with strong biological control success
+
+         ## Economic Analysis
+         - Total IPM program cost per acre
+         - Estimated conventional program cost per acre
+         - Pesticide cost reduction (%)
+         - Crop loss prevented (estimated bushels/acres)
+
+         ## Next Season Recommendations
+         - Cover crop suggestions for each field
+         - Crop rotation recommendations
+         - Product substitutions for resistance management
+         - Scouting protocol adjustments
+
+      The report should be suitable for submission to crop insurance providers and
+      state IPM program documentation requirements.
+    capabilities:
+      mutates_state: true
+      writes_files: true

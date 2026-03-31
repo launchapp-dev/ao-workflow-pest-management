@@ -1,0 +1,77 @@
+{
+  "source": "field-scout-app",
+  "version": "2.1",
+  "scout_name": "J. Peterson",
+  "date": "2026-04-01",
+  "reports": [
+    {
+      "field_id": "field-1",
+      "location": {"lat": 41.8781, "lon": -87.6298},
+      "crop_stage": "R1",
+      "observations": [
+        {
+          "pest": "corn-earworm",
+          "count": 3,
+          "unit_area_m2": 1,
+          "life_stage": "larva-2",
+          "method": "ear-tip-inspection",
+          "notes": "moderate feeding damage, frass visible"
+        },
+        {
+          "pest": "beneficial-lacewing",
+          "count": 5,
+          "unit_area_m2": 1,
+          "life_stage": "adult",
+          "method": "visual-survey",
+          "notes": "active predation observed near ear tips"
+        },
+        {
+          "pest": "beneficial-trichogramma-wasp",
+          "count": 12,
+          "unit_area_m2": 1,
+          "life_stage": "adult",
+          "method": "visual-survey",
+          "notes": "observed near silks, parasitizing earworm eggs"
+        }
+      ]
+    },
+    {
+      "field_id": "field-2",
+      "location": {"lat": 41.8721, "lon": -87.6248},
+      "crop_stage": "R3",
+      "observations": [
+        {
+          "pest": "soybean-aphid",
+          "count": 195,
+          "unit_area_m2": 1,
+          "life_stage": "wingless-adult",
+          "method": "whole-plant-count",
+          "notes": "average of 30 plants, range 145-220 per plant"
+        },
+        {
+          "pest": "beneficial-parasitic-wasp",
+          "count": 8,
+          "unit_area_m2": 1,
+          "life_stage": "adult",
+          "method": "visual-survey",
+          "notes": "mummified aphids visible, parasitism occurring"
+        }
+      ]
+    },
+    {
+      "field_id": "field-3",
+      "location": {"lat": 41.8801, "lon": -87.6358},
+      "crop_stage": "V10",
+      "observations": [
+        {
+          "pest": "european-corn-borer",
+          "count": 0,
+          "unit_area_m2": 1,
+          "life_stage": "none",
+          "method": "whorl-inspection",
+          "notes": "no shot-hole feeding, whorls clean, no egg masses"
+        }
+      ]
+    }
+  ]
+}

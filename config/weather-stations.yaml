@@ -1,0 +1,31 @@
+# Open-Meteo API coordinates — free weather data, no API key required
+# Documentation: https://open-meteo.com/en/docs
+# API endpoint: https://api.open-meteo.com/v1/forecast
+
+stations:
+  - id: farm-center
+    name: "Farm Weather Station (Open-Meteo)"
+    lat: 41.8781
+    lon: -87.6298
+    fields: [field-1, field-2, field-3]
+    timezone: "America/Chicago"
+    api_url_template: >
+      https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}
+      &daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max
+      &hourly=temperature_2m,precipitation_probability,wind_speed_10m
+      &temperature_unit=fahrenheit
+      &wind_speed_unit=mph
+      &precipitation_unit=inch
+      &timezone={timezone}
+      &forecast_days=7
+
+# Spray window criteria
+spray_conditions:
+  wind_max_mph: 15       # do not apply if wind exceeds this
+  wind_gust_max_mph: 20  # do not apply if gusts exceed this
+  temp_min_f: 50         # most products need >50F for efficacy
+  temp_max_f: 90         # heat increases volatilization and plant stress
+  no_rain_hours_after: 4 # minimum dry period after application for rainfast
+  inversion_risk_time:   # temperature inversions increase drift risk
+    morning_end: "10:00"
+    evening_start: "18:00"

@@ -1,0 +1,168 @@
+# IPM treatment options ordered by IPM hierarchy: cultural → biological → chemical
+# cost_per_acre in USD, effectiveness_pct is typical field efficacy under good conditions
+
+treatments:
+  cultural:
+    - id: crop-rotation
+      description: "Rotate away from continuous corn to break western corn rootworm cycle"
+      target_pests: [western-corn-rootworm]
+      timing: "pre-season planning (fall/winter)"
+      cost_per_acre: 0
+      effectiveness_pct: 85
+      notes: "Most effective single rootworm management tool. Extended-diapause variant in some populations can survive rotation — monitor adult counts even after rotation."
+
+    - id: trap-crop
+      description: "Plant early-maturing corn border rows (10-15% of field perimeter) to concentrate earworm oviposition and allow targeted treatment"
+      target_pests: [corn-earworm]
+      timing: "planting (2 weeks before main crop)"
+      cost_per_acre: 5
+      effectiveness_pct: 40
+      notes: "Reduces main-field earworm pressure by concentrating egg-laying. Trap rows can be treated or destroyed."
+
+    - id: delayed-planting
+      description: "Delay planting 2 weeks past normal date to avoid peak 1st-generation corn borer adult flight"
+      target_pests: [european-corn-borer]
+      timing: "planting decision"
+      cost_per_acre: 0
+      effectiveness_pct: 30
+      notes: "Partially effective for 1st generation. Has yield penalty from reduced season length — weigh against borer pressure."
+
+    - id: bt-hybrid
+      description: "Select Bt traited corn hybrid (Cry1Ab, Cry1F) for earworm/borer suppression"
+      target_pests: [corn-earworm, european-corn-borer]
+      timing: "variety selection (pre-season)"
+      cost_per_acre: 12
+      effectiveness_pct: 80
+      notes: "Most consistent protection. Requires IRM refuge acres (non-Bt border strips) per EPA requirements."
+
+  biological:
+    - id: trichogramma-release
+      description: "Release Trichogramma brassicae wasps for egg parasitism of corn earworm and borer"
+      target_pests: [corn-earworm, european-corn-borer]
+      rate: "100,000 wasps per acre"
+      application_method: release-cards
+      timing: "at first egg mass detection, repeat weekly for 3-4 weeks"
+      cost_per_acre: 18
+      effectiveness_pct: 60
+      rei_hours: 0
+      moa_group: "biological"
+      notes: "Release at dusk. Do not apply within 5 days of broad-spectrum insecticide application — will kill wasps."
+
+    - id: bt-spray
+      description: "Bacillus thuringiensis var. kurstaki (Dipel, Javelin) foliar spray for young larvae"
+      target_pests: [corn-earworm, european-corn-borer]
+      rate: "1 lb per acre"
+      water_volume_gal: 20
+      application_method: foliar-spray
+      timing: "early larval stages (L1-L2) — critical, loses efficacy on L3+"
+      cost_per_acre: 12
+      effectiveness_pct: 70
+      rei_hours: 4
+      phi_days: 0
+      moa_group: "11A"
+      notes: "UV degrades rapidly — apply late afternoon or evening. Requires ingestion by larvae. Ineffective once larvae enter ear."
+
+    - id: entomopathogenic-nematodes
+      description: "Steinernema carpocapsae nematode soil drench for corn rootworm larvae"
+      target_pests: [western-corn-rootworm]
+      rate: "1 billion nematodes per acre"
+      water_volume_gal: 50
+      application_method: soil-drench
+      timing: "at or just after peak egg hatch (use degree-day model, base 52F, ~684 DD)"
+      cost_per_acre: 35
+      effectiveness_pct: 55
+      rei_hours: 0
+      moa_group: "biological"
+      notes: "Requires moist soil for nematode movement. Irrigate immediately after application. Do not apply in temperatures >90F."
+
+  chemical:
+    - id: lambda-cyhalothrin
+      description: "Karate, Warrior — synthetic pyrethroid broad spectrum insecticide"
+      target_pests: [corn-earworm, european-corn-borer, soybean-aphid]
+      rate: "3.2 oz per acre"
+      water_volume_gal: 15
+      application_method: foliar-spray
+      cost_per_acre: 8
+      effectiveness_pct: 90
+      rei_hours: 24
+      phi_days: 21
+      moa_group: "3A"
+      buffer_zone_ft: 25
+      wind_max_mph: 10
+      temp_min_f: 50
+      temp_max_f: 90
+      notes: "Highly toxic to beneficial insects and aquatic organisms. Use only when biologicals insufficient. Do not apply to blooming crops."
+
+    - id: chlorantraniliprole
+      description: "Coragen, Vantacor — diamide insecticide, reduced-risk, beneficial-friendly"
+      target_pests: [corn-earworm, european-corn-borer]
+      rate: "5 oz per acre"
+      water_volume_gal: 15
+      application_method: foliar-spray
+      cost_per_acre: 22
+      effectiveness_pct: 85
+      rei_hours: 4
+      phi_days: 14
+      moa_group: "28"
+      buffer_zone_ft: 0
+      wind_max_mph: 15
+      temp_min_f: 45
+      temp_max_f: 95
+      notes: "Preferred chemical option — low impact on beneficial insects. Systemic activity. Effective on all larval instars."
+
+    - id: bifenthrin
+      description: "Brigade, Discipline — synthetic pyrethroid, rootworm silk feeding control"
+      target_pests: [western-corn-rootworm]
+      rate: "6.4 oz per acre"
+      water_volume_gal: 20
+      application_method: foliar-spray
+      cost_per_acre: 10
+      effectiveness_pct: 80
+      rei_hours: 12
+      phi_days: 30
+      moa_group: "3A"
+      buffer_zone_ft: 25
+      wind_max_mph: 10
+      notes: "Targets adult beetles at silk. Apply when >1 beetle/plant and silk is green. Same MOA group as lambda-cyhalothrin — rotate if both used."
+
+    - id: flonicamid
+      description: "Beleaf — selective aphicide, feeding deterrent, bee-safe relative to pyrethroids"
+      target_pests: [soybean-aphid]
+      rate: "2.8 oz per acre"
+      water_volume_gal: 15
+      application_method: foliar-spray
+      cost_per_acre: 16
+      effectiveness_pct: 82
+      rei_hours: 12
+      phi_days: 21
+      moa_group: "9C"
+      buffer_zone_ft: 0
+      wind_max_mph: 15
+      notes: "Selective — preserves most beneficial insects. Aphids stop feeding within hours but mortality takes 3-5 days."
+
+    - id: imidacloprid-seed
+      description: "Gaucho, Poncho — neonicotinoid seed treatment for early-season aphid and rootworm suppression"
+      target_pests: [soybean-aphid, western-corn-rootworm]
+      rate: "seed treatment only"
+      application_method: seed-treatment
+      cost_per_acre: 15
+      effectiveness_pct: 75
+      rei_hours: 12
+      phi_days: 0
+      moa_group: "4A"
+      notes: "Apply at planting only. Pollinator restrictions: do not apply to crops in bloom. Systemic — not available as foliar spray option mid-season."
+
+# Resistance management rules
+resistance_management:
+  max_consecutive_same_moa: 2
+  rotation_required: true
+  track_efficacy_decline: true
+  resistance_flag_threshold_pct: 50
+  efficacy_decline_alert_pct: 30
+  known_resistance_issues:
+    - pest: corn-earworm
+      moa_group: "3A"
+      note: "Pyrethroid resistance documented in Gulf Coast populations, moving northward"
+    - pest: western-corn-rootworm
+      moa_group: "4A"
+      note: "Neonicotinoid seed treatment resistance documented in high-use areas"

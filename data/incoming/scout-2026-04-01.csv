@@ -1,0 +1,14 @@
+field_id,scout_date,location_lat,location_lon,pest_observed,count,unit_area_m2,crop_stage,life_stage,sampling_method,notes
+field-1,2026-04-01,41.8785,-87.6302,corn-earworm,3,1,R1,larva-2,ear-tip-inspection,moderate feeding damage observed on ear tip
+field-1,2026-04-01,41.8780,-87.6298,corn-earworm,2,1,R1,larva-1,ear-tip-inspection,light feeding
+field-1,2026-04-01,41.8778,-87.6295,corn-earworm,1,1,R1,larva-2,ear-tip-inspection,single larvae per ear
+field-1,2026-04-01,41.8783,-87.6301,beneficial-lacewing,5,1,R1,adult,visual-survey,active predation observed near ears
+field-1,2026-04-01,41.8782,-87.6299,beneficial-lady-beetle,2,1,R1,adult,visual-survey,feeding on earworm eggs
+field-2,2026-04-01,41.8725,-87.6252,soybean-aphid,180,1,R3,wingless-adult,whole-plant-count,dense colonies on underside of upper leaves
+field-2,2026-04-01,41.8720,-87.6248,soybean-aphid,145,1,R3,wingless-adult,whole-plant-count,patchy distribution
+field-2,2026-04-01,41.8718,-87.6245,soybean-aphid,220,1,R3,wingless-adult,whole-plant-count,highest density in southeast corner
+field-2,2026-04-01,41.8722,-87.6250,beneficial-asian-lady-beetle,4,1,R3,adult,visual-survey,feeding on aphid colonies
+field-2,2026-04-01,41.8723,-87.6251,beneficial-syrphid-fly,2,1,R3,adult,visual-survey,larvae present among aphids
+field-3,2026-04-01,41.8805,-87.6362,european-corn-borer,0,1,V10,none,whorl-inspection,no activity detected
+field-3,2026-04-01,41.8800,-87.6355,european-corn-borer,0,1,V10,none,whorl-inspection,whorls clean
+field-3,2026-04-01,41.8803,-87.6360,beneficial-ground-beetle,1,1,V10,adult,visual-survey,present in field margins

@@ -1,0 +1,18 @@
+schedules:
+  # Daily scouting check at 7am during growing season (April through October)
+  - id: daily-scouting
+    cron: "0 7 * 4-10 *"
+    workflow_ref: scouting-check
+    enabled: true
+
+  # Bi-weekly effectiveness review — every other Monday at 6am
+  - id: biweekly-effectiveness
+    cron: "0 6 */14 4-10 1"
+    workflow_ref: effectiveness-review
+    enabled: true
+
+  # End-of-season summary — October 15 at 8am
+  - id: seasonal-summary
+    cron: "0 8 15 10 *"
+    workflow_ref: seasonal-summary
+    enabled: true
